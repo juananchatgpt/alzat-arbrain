@@ -10,8 +10,16 @@
  */
 import { trMarca } from '@/shared/i18n'
 
-export const VERSION_TEXTOS = '2026-11-12-alzat'
-export const AVISO_VERSION = 'Versión del 12 de noviembre de 2026. Si cambian, Alzat te los vuelve a pedir.'
+// «b» (11 oct 2026, noche): la v1 sale sin computer use (DECISIONES #11); los términos ya no lo ofrecen.
+// 17 oct 2026 (0.1.2): computer use vuelve en macOS y Windows; los términos dicen cómo funciona y quién responde.
+// 29 oct 2026 (0.2.15): la licencia dice lo que es (Apache-2.0, código abierto) y los términos nombran los tres niveles
+// de permisos. El modo Autónomo tiene su propio texto y su propia aceptación (server/src/cliente/consentimiento-autonomia.ts).
+// 31 oct 2026: versión final tras la revisión legal; deja de ser borrador.
+// 7 dic 2026 (Daniel: «todo activado desde el inicio manos y todo… autonomo desde el inicio bajo el riesgo del usuario»):
+// aceptar estos textos también acepta el modo Autónomo y enciende computer use; los dos se apagan cuando quieras.
+// Alzat (20 dic 2026, Juanan: «como Daniel»): los textos de España dicen lo mismo (Autónomo y computer use desde el inicio).
+export const VERSION_TEXTOS = '2026-12-20-alzat'
+export const AVISO_VERSION = 'Versión del 20 de diciembre de 2026. Si cambian, Alzat te los vuelve a pedir.'
 
 /** El responsable (RGPD art. 13.1.a y LSSI art. 10): los mismos datos que publica alzat.es. Cambiarlos sube VERSION_TEXTOS. */
 export const RESPONSABLE = {
@@ -46,7 +54,7 @@ Alzat corre en tu computadora o en el servidor que tú contrates. Tus conversaci
 Tus llaves de acceso a modelos de IA (Anthropic, OpenRouter u otras) se guardan en el llavero de tu sistema operativo y solo se usan para hablar con esos proveedores en tu nombre.
 
 ## Lo que tú mandas a otros proveedores
-Cuando hablas con tu asistente, el texto de cada turno y lo que lee para responderte viajan al proveedor del modelo que elegiste, con tu propia llave y bajo los términos de ese proveedor. Esos proveedores pueden estar fuera del Espacio Económico Europeo (por ejemplo, en Estados Unidos): revisa sus garantías antes de usarlos con datos personales. Si enciendes computer use (macOS y Windows), también viajan las capturas de tu pantalla que tu asistente necesita: lo que esté a la vista puede ir en ellas.
+Cuando hablas con tu asistente, el texto de cada turno y lo que lee para responderte viajan al proveedor del modelo que elegiste, con tu propia llave y bajo los términos de ese proveedor. Esos proveedores pueden estar fuera del Espacio Económico Europeo (por ejemplo, en Estados Unidos): revisa sus garantías antes de usarlos con datos personales. Mientras computer use está encendido (macOS y Windows; viene encendido desde el inicio), también viajan las capturas de tu pantalla que tu asistente necesita: lo que esté a la vista puede ir en ellas.
 
 Lo mismo con los servicios tuyos que conectes (tu correo, tu calendario, tu servidor, tu repositorio de respaldo): la información viaja a esas cuentas, bajo sus términos. Ese envío lo haces tú con tus cuentas; nosotros no lo vemos ni lo recibimos.
 
@@ -99,9 +107,9 @@ Alzat es software que se instala y corre en tu computadora o en tu servidor. Te 
 Usas tus propias llaves (Anthropic, OpenRouter u otras). Eres responsable de su costo, de guardarlas y de cumplir los términos de cada proveedor. Si usas una suscripción personal en lugar de una llave de API, revisa que los términos de ese proveedor lo permitan.
 
 ## Agentes y computer use
-Los agentes actúan en tu computadora. Tú eliges cuánto te preguntan antes de actuar: «Preguntar siempre», «Automático en mi carpeta» (te pide confirmar con un clic antes de enviar, pagar, borrar o publicar y antes de lo que sale de tu computadora) o «Autónomo», que actúa sin pedirte un clic en cada paso y que aceptas aparte, con su propio texto, sus dos casillas y un registro que puedes retirar. En cualquier nivel, Alzat no mueve dinero ni entra a tu banco, no toca tus llaves ni contraseñas y no borra en masa. Tú decides qué autorizas y eres responsable de ello.
+Los agentes actúan en tu computadora. Alzat empieza en modo «Autónomo»: actúa sin pedirte un clic en cada paso. Lo aceptas al aceptar estos textos, junto con el texto propio del modo Autónomo que ves en esta misma pantalla, y queda un registro que puedes retirar. Si prefieres que te pregunte más, cámbialo cuando quieras a «Preguntar siempre» o «Automático en mi carpeta» (te pide confirmar con un clic antes de enviar, pagar, borrar o publicar y antes de lo que sale de tu computadora). Usar el modo Autónomo es decisión tuya y corre bajo tu riesgo. En cualquier nivel, Alzat no mueve dinero ni entra a tu banco, no toca tus llaves ni contraseñas y no borra en masa. Tú decides qué autorizas y eres responsable de ello.
 
-Computer use (que un agente mire tu pantalla, haga clic y escriba en tus apps) existe en macOS y Windows, no en Linux. Viene apagado y se apaga cada vez que cierras la app (en «Autónomo» queda como lo dejaste); solo tú lo enciendes, desde la app. Mientras está encendido, el agente toma capturas de tu pantalla que se envían al proveedor del modelo que elegiste. No lo uses con tu banco, pagos, impuestos ni cripto: Alzat bloquea esos sitios, pero ningún bloqueo es perfecto.
+Computer use (que un agente mire tu pantalla, haga clic y escriba en tus apps) existe en macOS y Windows, no en Linux. Viene encendido desde el inicio, para que tu asistente pueda operar tus apps sin que tengas que configurar nada más; en macOS, la primera vez que lo usa, el sistema te pide los permisos de Accesibilidad y Grabación de pantalla. Lo apagas cuando quieras en Ajustes › Esta computadora, y en los modos que no son «Autónomo» se apaga cada vez que cierras la app; el agente nunca puede encenderlo por su cuenta. Mientras está encendido, el agente toma capturas de tu pantalla que se envían al proveedor del modelo que elegiste. No lo uses con tu banco, pagos, impuestos ni cripto: Alzat bloquea esos sitios, pero ningún bloqueo es perfecto.
 
 ## Datos de otras personas
 Si con Alzat tratas datos de tus clientes o de otras personas, tú eres su responsable: cumple el RGPD y la LOPDGDD y avísales de cómo los usas.
