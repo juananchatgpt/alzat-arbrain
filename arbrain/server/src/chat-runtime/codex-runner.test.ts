@@ -15,7 +15,7 @@ const overrides = { model: 'gpt-6-astra', effort: 'xhigh' as const, fast: false,
 
 beforeEach(() => {
   vi.clearAllMocks()
-  f.connection.mockResolvedValue({ request: f.request, respond: f.respond, reject: f.reject })
+  f.connection.mockResolvedValue({ request: f.request, respond: f.respond, reject: f.reject, onNotification: () => () => {} })
   f.validateSelection.mockResolvedValue({ value: 'gpt-6-astra' })
   f.request.mockResolvedValue({ thread: { id: 'thread', status: { type: 'idle' } }, model: 'gpt-6-astra' })
   f.respond.mockReturnValue(true)
