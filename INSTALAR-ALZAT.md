@@ -2,6 +2,9 @@
 
 > **Para la persona.**
 >
+> **¿Con qué cuenta vas a usar Alzat?** Con Claude (Pro o Max), sigue aquí. Si solo tienes ChatGPT de pago, ve a «Si
+> solo tienes ChatGPT», más abajo.
+>
 > **¿Ya tienes Claude Code?** Si no: descarga la app de Claude de https://claude.ai/download, ábrela, entra con tu
 > cuenta de Claude (Pro o Max) y pulsa la pestaña **Code**. Si Claude Code te pide permiso para correr un comando,
 > acepta (si te ofrece «no volver a preguntar», elígelo); si tu computadora muestra su propia ventana de permiso,
@@ -16,12 +19,29 @@
 > Instala Alzat siguiendo https://github.com/juananchatgpt/alzat-arbrain/blob/main/INSTALAR-ALZAT.md
 > ```
 >
+> **Si solo tienes ChatGPT** (de pago; no hace falta cuenta de Claude):
+>
+> 1. Instala Codex, el programa de ChatGPT, con el instalador oficial de https://developers.openai.com/codex/cli (en
+>    Mac, no con Homebrew: Alzat podría no encontrarlo).
+> 2. En tu terminal escribe `codex login` y entra con tu cuenta de ChatGPT.
+> 3. Abre `codex` en tu carpeta personal y pega el prompt de abajo. Te pedirá permiso para usar internet y para escribir
+>    fuera de su carpeta: léelo y acéptalo, sin eso no puede instalar.
+> 4. Cuando se abra Alzat, en la pantalla de llaves pulsa «Continuar sin llave». Luego, en el chat, abre el selector de
+>    modelo y elige **ChatGPT**.
+>
+> ```text
+> Instala Alzat con ChatGPT, sin cuenta de Claude, siguiendo https://github.com/juananchatgpt/alzat-arbrain/blob/main/INSTALAR-ALZAT.md
+> ```
+>
+> Con ChatGPT, tu memoria y tu agenda viajan a OpenAI en tus conversaciones. Las rutinas y los subagentes solo funcionan
+> con Claude.
+>
 > El mismo prompt **actualiza** Alzat si ya lo tienes. También puedes decirle a tu Alzat «actualiza mi Alzat».
 >
 > **Antes de pegar un prompt, revisa de dónde viene.** Este te lo da Juanan Sánchez (ALZAT, alzat.es) y apunta solo a
 > `github.com/juananchatgpt/alzat-arbrain`. Si alguien te pasa uno parecido con otra dirección, no lo pegues.
 >
-> **Para Claude:** este archivo es tu guion completo. Si lo recibiste resumido, léelo literal antes de empezar:
+> **Para Claude o Codex:** este archivo es tu guion completo. Si lo recibiste resumido, léelo literal antes de empezar:
 > `curl -fsSL https://raw.githubusercontent.com/juananchatgpt/alzat-arbrain/main/INSTALAR-ALZAT.md`
 
 ---
@@ -52,10 +72,24 @@ probados con Alzat; si los pide, dile que lo hable con Juanan.
 **Cómo correr los bloques.** Son de bash: macOS, Linux y Windows con Git Bash (la herramienta Bash de Claude Code).
 Después del PASO 2, empieza cada comando con `. ~/.arbrain/entorno.sh &&`.
 
+## ¿Claude o ChatGPT?
+
+Si la persona dice que usa ChatGPT o que no tiene cuenta de Claude, o si tú eres Codex, sigue el **camino de ChatGPT**:
+este mismo guion con cuatro cambios.
+
+- En el PASO 2, `OPC="--sin-sesion"` desde la primera vez. No abras ni pidas ningún inicio de sesión de Claude.
+- El instalador pone también el programa Claude Code, porque Alzat lo lleva como requisito. No pide cuenta; díselo.
+- Si tu entorno te niega internet o escribir en `~/Arbrain`, `~/.arbrain` o `~/.config/arbrain`, pídele ese permiso a la
+  persona y espera su respuesta. No cambies tu configuración ni busques otra vía.
+- Al final, usa el cierre «Con ChatGPT» de «Al terminar».
+
+Si no está claro qué cuenta tiene, pregúntaselo antes del PASO 2.
+
 ## PASO 0 · Preséntate (tres líneas)
 
 Dile: vas a instalar Alzat en su computadora sin borrar nada; la primera vez tarda de 15 a 30 minutos porque se
-prepara en su equipo; y solo lo vas a necesitar si aparece una ventana de permiso y para entrar a su cuenta de Claude.
+prepara en su equipo; y solo lo vas a necesitar si aparece una ventana de permiso y para entrar a su cuenta de Claude
+(en el camino de ChatGPT, solo para los permisos).
 
 ## PASO 1 · ¿Hay Git y ya tiene algo? (en silencio)
 
@@ -139,6 +173,10 @@ Abre: la app (o tu navegador, si la app no se instaló); arranca sola al prender
 Tu cerebro piensa con: <Mi Claude Code / OpenRouter / pendiente>
 Para actualizar: dile a tu Alzat «actualiza mi Alzat».
 ```
+
+**Con ChatGPT:** en «Tu cerebro piensa con» pon «ChatGPT». Comprueba con `codex login status` que su sesión está abierta;
+si no, que escriba él `codex login` en su terminal. Dile que en la pantalla de llaves pulse «Continuar sin llave» (el
+aviso de que no podrá responder se refiere a Claude) y que en el chat elija ChatGPT en el selector de modelo.
 
 Dile además, en una línea: **«En Ajustes › Diseño pones el nombre de tu asistente, tu logo y tus colores.»** Si quiere
 dictar por voz: Ajustes › Voz, con una llave gratis de https://console.groq.com/keys que pega **él** ahí.
