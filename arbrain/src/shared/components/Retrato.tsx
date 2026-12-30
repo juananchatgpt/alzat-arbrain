@@ -7,6 +7,7 @@
 'use client'
 import type { CSSProperties } from 'react'
 import { useMiMarca } from '@/lib/mi-marca-cliente'
+import { esEdicionCliente } from '@/lib/edicion'
 
 export type AgenteRetrato = 'levy' | 'trinity' | 'sensei'
 
@@ -32,9 +33,14 @@ export function Retrato({ agente, size, className, style, alt = '', prioridad = 
   /** Arriba del pliegue (la cabecera, el sello del chat vacío): sin `loading="lazy"`. */
   prioridad?: boolean
 }) {
-  const sizes = typeof size === 'number' ? `${size}px` : size
   // Mi marca (Ajustes › Diseño, 10 nov 2026): con logo propio, el asistente lleva ese logo en vez del retrato de fábrica.
   const { logo } = useMiMarca()
+  // La edición cliente no incluye avatares de Live. Usa el mismo logo local que la ventana.
+  if (esEdicionCliente()) return <span data-logo-instalacion role={alt ? 'img' : undefined}
+    aria-label={alt || undefined} aria-hidden={!alt || undefined} className={className}
+    style={{ display: 'inline-block', width: size, height: size,
+      background: 'var(--logo-instalacion, url("/icon-192.png")) center / contain no-repeat', ...style }} />
+  const sizes = typeof size === 'number' ? `${size}px` : size
   if (agente === 'levy' && logo) {
     const lado = typeof size === 'number' ? size : undefined
     return <img src={logo} alt={alt} className={className} style={style} width={lado} height={lado} loading={prioridad ? 'eager' : 'lazy'} decoding="async" draggable={false} />

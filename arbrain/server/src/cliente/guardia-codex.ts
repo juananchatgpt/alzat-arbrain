@@ -53,9 +53,22 @@ export function permisosCodex(ctx: ContextoPolitica): Record<string, AccesoCodex
   // Dentro del cerebro, lo que un gancho o el CLI cargan como instrucciones se lee pero no se escribe.
   for (const r of denyWriteCerebro(ctx.home)) fs[r] = 'read'
   for (const l of lecturaNegadaUsuario()) fs[join(ctx.usuario, l)] = 'none'
+  // El instalador oficial de Codex deja el PROGRAMA dentro de `~/.codex` (`packages/standalone`, y `~/.local/bin/codex`
+  // apunta ahí). Con toda la carpeta negada, su propio sandbox no lo puede ejecutar y ningún turno arranca («sandbox-exec:
+  // execvp() … Operation not permitted», 22 dic 2026). Se abre solo el programa: la sesión y el historial siguen negados.
+  const programa = join(ctx.usuario, '.codex', 'packages')
+  if (existsSync(programa)) fs[programa] = 'read'
   for (const p of ctx.protegidas) if (p) fs[p] = 'none'
+  // Mi Arbrain (21 dic 2026): en Windows, con rutas `none` el sandbox de Codex lee cada archivo con un proceso ayudante
+  // (~0,45 s), y al abrir el hilo recorría las skills del cerebro por `.agents/skills` y `.codex/skills` (~400 lecturas,
+  // 3 min): Arbrain corta thread/start a los 30 s y ChatGPT no contestaba. Sin esos enlaces Codex no las precarga; las
+  // sigue leyendo en `.claude/skills/<nombre>/SKILL.md` cuando CLAUDE.md (su AGENTS.md) se lo indica.
+  if (process.platform === 'win32') for (const r of SKILLS_PARA_CODEX) fs[join(ctx.home, r)] = 'none'
   return fs
 }
+
+/** Enlaces por los que Codex descubre las skills del cerebro al abrir un hilo (ver `permisosCodex`). */
+export const SKILLS_PARA_CODEX = ['.agents', join('.codex', 'skills')] as const
 
 const NOMBRE_MCP = /^[A-Za-z0-9_-]+$/
 
@@ -310,6 +323,17 @@ export class GuardiaCodex {
       if (t.llamadas[0]?.herramienta === 'Bash') this.comandos.set(itemId, String(t.llamadas[0].input.command))
     }
     return { respuesta: respuestaAprobacion(req, true), ok: true, llamadas: t.llamadas }
+  }
+
+  /** Herramientas de Google del chat (18 dic 2026): la política las ve como `mcp__google__<nombre>`, igual que en Claude. */
+  async herramientaGoogle(nombre: string, args: unknown, signal?: AbortSignal): Promise<VeredictoGuardia> {
+    if (pausado()) return { ok: false, razon: tr(MENSAJE_PAUSA) }
+    return this.sinSandbox.antes(`mcp__google__${nombre}`, args ?? {}, { sesion: this.sesion, cwd: this.cwd, signal })
+  }
+
+  /** Tras leer Google: lo de afuera marca la conversación como contaminada (PostToolUse, igual que en Claude). */
+  async despuesGoogle(nombre: string, args: unknown): Promise<void> {
+    await this.sinSandbox.despues(`mcp__google__${nombre}`, args ?? {}, { sesion: this.sesion, cwd: this.cwd })
   }
 
   /** Herramientas dinámicas de la Cabina: la política las ve como `mcp__cabina__<accion>`, igual que en Claude. */

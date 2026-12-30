@@ -332,7 +332,7 @@ export interface EstadoSuscripcion {
   elegido?: 'suscripcion' | 'llave' | null
   /** El inicio de sesión que lanzó Arbrain con el CLI oficial (22 oct 2026). */
   login?: { estado: 'esperando' | 'listo' | 'fallo'; desde: string; mensaje?: string }
-  /** Codex con sesión de ChatGPT: solo informativo, todavía no corre en esta edición. */
+  /** Codex con sesión de ChatGPT: informativo; se elige en el selector de modelo del chat. */
   codex?: { instalado: boolean; sesion: boolean }
 }
 
