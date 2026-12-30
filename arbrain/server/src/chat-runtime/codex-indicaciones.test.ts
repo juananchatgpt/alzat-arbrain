@@ -22,6 +22,8 @@ vi.mock('../cabina/tools.js', () => ({ ejecutarCabina: vi.fn(), cabinaDynamicToo
 vi.mock('../cabina/llegado.js', () => ({ loQueLlego: async () => [], bloqueApertura: () => '' }))
 vi.mock('../cabina/modo-directo.js', () => ({ avisoDirecto: () => '' }))
 vi.mock('../cabina/internos.js', () => ({ observarEvento: vi.fn() }))
+// ALZAT: la memoria del turno se prueba aparte (codex-memoria*.test.ts); aquí solo cuentan las indicaciones.
+vi.mock('./codex-memoria.js', () => ({ contextoTurnoCodex: async () => undefined, memoriaArranqueCodex: () => undefined, bloqueTurnoCodex: (s: string) => s }))
 vi.mock('../ops-logger.js', () => ({ opsLogger: { log: vi.fn() } }))
 vi.mock('../cuentas-alternas.js', () => ({ dirCodexAlterna: () => null, dirCodexPrincipal: () => null }))
 vi.mock('../modelos/registro.js', () => ({ rutasApi: () => [], rutaDeCuenta: () => null }))

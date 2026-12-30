@@ -31,6 +31,7 @@ import { tr, trMarca } from './i18n/tr.js'
 import { APROBACION_CODEX_CLIENTE, configCodexCliente, GuardiaCodex, METODOS_APROBACION } from './cliente/guardia-codex.js'
 import { contextoGuardia } from './guardia-agentes.js'
 import { MENSAJE_PAUSA, pausado, registrarEnCurso } from './cliente/pausa.js'
+import { bloqueTurnoCodex, contextoTurnoCodex, memoriaArranqueCodex } from './chat-runtime/codex-memoria.js'
 import type { ConversacionConfirmacion } from './cliente/confirmaciones.js'
 
 /**
@@ -320,6 +321,9 @@ export async function* runCodexStream(
       yield { type: 'text_delta', text: texto }; yield { type: 'result', text: texto, terminalReason: 'completed' }
       return
     }
+    // ALZAT (21 dic 2026): el contexto de Claude también para ChatGPT, y solo para él (chat-runtime/codex-memoria.ts).
+    const conMemoria = codexModelProvider(account) === 'openai' && !operacion && !turno?.vigente
+    const contextoTurno = conMemoria ? contextoTurnoCodex(PROJECT_ROOT, message) : undefined
     const runtimeModel = await pool.validateSelection(account, { model, effort: effortLevel, ...(selection ? { serviceTier: selection.serviceTier } : {}) })
     const client = await pool.connection(account)
     conexion = client
@@ -344,8 +348,9 @@ export async function* runCodexStream(
       session = { thread: { id: threadId }, model: fork.model }
     } else {
       mutationPending = true
+      const memoria = !threadId && conMemoria ? memoriaArranqueCodex(PROJECT_ROOT) : undefined
       session = await client.request(threadId ? 'thread/resume' : 'thread/start', {
-        ...params, ...(threadId ? { threadId, excludeTurns: true } : {}),
+        ...params, ...(threadId ? { threadId, excludeTurns: true } : {}), ...(memoria ? { developerInstructions: memoria } : {}),
       })
       mutationPending = false
     }
@@ -390,7 +395,8 @@ export async function* runCodexStream(
       offGuardia = client.onNotification(n => { if (n.params.threadId === hilo) guardia.observar(n) })
       await guardia.alEnviar(message)
     }
-    const input: unknown[] = [{ type: 'text', text: message }]
+    const ctxTurno = await contextoTurno
+    const input: unknown[] = [...(ctxTurno ? [{ type: 'text', text: bloqueTurnoCodex(ctxTurno) }] : []), { type: 'text', text: message }]
     for (const imagePath of imagePaths) {
       if (!existsSync(imagePath)) throw new Error('Una imagen adjunta ya no está disponible en el servidor.')
       input.push({ type: 'localImage', path: imagePath })
